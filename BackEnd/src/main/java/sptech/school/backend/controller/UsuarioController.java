@@ -1,11 +1,13 @@
 package sptech.school.backend.controller;
 
 import jakarta.validation.Valid;
+
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.*;
-import sptech.school.backend.dto.LoginRequestDto;
-import sptech.school.backend.dto.UsuarioRequestDto;
-import sptech.school.backend.dto.UsuarioResponseDto;
+
+import sptech.school.backend.dto.*;
 import sptech.school.backend.exception.UsuarioNaoEncontradoException;
 import sptech.school.backend.service.UsuarioService;
 
@@ -43,7 +45,8 @@ public class UsuarioController {
             @Valid @RequestBody UsuarioRequestDto dto
     ) {
         try {
-            return ResponseEntity.status(201).body(usuarioService.cadastrar(dto));
+            UsuarioResponseDto usuario = usuarioService.cadastrar(dto);
+            return ResponseEntity.status(201).body(usuario);
         } catch (IllegalArgumentException exception) {
             return ResponseEntity.badRequest().build();
         }
@@ -55,7 +58,9 @@ public class UsuarioController {
             @Valid @RequestBody UsuarioRequestDto dto
     ) {
         try {
-            return ResponseEntity.ok(usuarioService.atualizar(id, dto));
+            return ResponseEntity.ok(
+                    usuarioService.atualizar(id, dto)
+            );
         } catch (UsuarioNaoEncontradoException exception) {
             return ResponseEntity.notFound().build();
         } catch (IllegalArgumentException exception) {
@@ -64,7 +69,9 @@ public class UsuarioController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> excluir(@PathVariable Integer id) {
+    public ResponseEntity<Void> excluir(
+            @PathVariable Integer id
+    ) {
         try {
             usuarioService.excluir(id);
             return ResponseEntity.noContent().build();
@@ -74,13 +81,36 @@ public class UsuarioController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<UsuarioResponseDto> logar(
+    public ResponseEntity<UsuarioTokenDto> logar(
             @Valid @RequestBody LoginRequestDto dto
     ) {
         try {
-            return ResponseEntity.ok(usuarioService.logar(dto));
-        } catch (IllegalArgumentException exception) {
+            return ResponseEntity.ok(
+                    usuarioService.logar(dto)
+            );
+        } catch (AuthenticationException | IllegalArgumentException exception) {
             return ResponseEntity.status(401).build();
         }
     }
+
+    // Método de alteração de tipo de Usuário (Posteriormente é onde ficará
+    // o permissionamento dos usuários.)
+    @PatchMapping("/{id}/tipo")
+    @PreAuthorize("hasAuthority('ADMIN')")
+    public ResponseEntity<Void> alterarTipoUsuario(
+            @PathVariable Integer id,
+            @Valid @RequestBody TipoUsuarioRequestDto dto
+    ) {
+        try {
+            usuarioService.alterarTipoUsuario(id, dto.getTipoUsuario());
+            return ResponseEntity.noContent().build();
+
+        } catch (UsuarioNaoEncontradoException exception) {
+            return ResponseEntity.notFound().build();
+
+        } catch (IllegalArgumentException exception) {
+            return ResponseEntity.badRequest().build();
+        }
+    }
+
 }

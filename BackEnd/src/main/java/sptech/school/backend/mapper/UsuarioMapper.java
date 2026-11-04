@@ -1,3 +1,4 @@
+
 package sptech.school.backend.mapper;
 
 import sptech.school.backend.dto.UsuarioRequestDto;
@@ -18,8 +19,6 @@ public class UsuarioMapper {
         usuario.setTelefone(dto.getTelefone());
         usuario.setEmail(dto.getEmail());
         usuario.setSenha(dto.getSenha());
-        usuario.setAtivo(dto.getAtivo());
-        usuario.setTipoUsuario(dto.getTipoUsuario());
 
         return usuario;
     }
@@ -36,9 +35,9 @@ public class UsuarioMapper {
         dto.setSobrenome(usuario.getSobrenome());
         dto.setTelefone(usuario.getTelefone());
         dto.setEmail(usuario.getEmail());
+        dto.setTipoUsuario(usuario.getTipoUsuario());
         dto.setAtivo(usuario.getAtivo());
         dto.setDtCadastro(usuario.getDtCadastro());
-        dto.setTipoUsuario(usuario.getTipoUsuario());
 
         return dto;
     }

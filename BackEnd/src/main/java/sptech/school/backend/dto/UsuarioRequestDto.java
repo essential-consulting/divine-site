@@ -1,3 +1,4 @@
+
 package sptech.school.backend.dto;
 
 import jakarta.validation.constraints.Email;
@@ -6,28 +7,23 @@ import jakarta.validation.constraints.Size;
 
 public class UsuarioRequestDto {
 
-        @NotBlank
-        @Size(min = 3, max = 100)
         private String nome;
-
-        @NotBlank
         private String sobrenome;
-
-        @NotBlank
-        @Size(min = 11, max = 11)
         private String telefone;
-
-        @NotBlank
-        @Email
         private String email;
-
         private String senha;
-        private Boolean ativo;
-        private String tipoUsuario;
+
+        // Retirei o campo "ativo" pois ele deve ser true como padrão,
+        // assim como o campo tipoUsuario que não deveria ser informado pelo próprio
+        // usuário.
 
         public UsuarioRequestDto() {
         }
 
+        // Validações de campos
+
+        @NotBlank
+        @Size(min = 3, max = 100)
         public String getNome() {
                 return nome;
         }
@@ -36,6 +32,7 @@ public class UsuarioRequestDto {
                 this.nome = nome;
         }
 
+        @NotBlank
         public String getSobrenome() {
                 return sobrenome;
         }
@@ -44,6 +41,8 @@ public class UsuarioRequestDto {
                 this.sobrenome = sobrenome;
         }
 
+        @NotBlank
+        @Size(min = 11, max = 11)
         public String getTelefone() {
                 return telefone;
         }
@@ -52,6 +51,8 @@ public class UsuarioRequestDto {
                 this.telefone = telefone;
         }
 
+        @NotBlank
+        @Email
         public String getEmail() {
                 return email;
         }
@@ -66,21 +67,5 @@ public class UsuarioRequestDto {
 
         public void setSenha(String senha) {
                 this.senha = senha;
-        }
-
-        public Boolean getAtivo() {
-                return ativo;
-        }
-
-        public void setAtivo(Boolean ativo) {
-                this.ativo = ativo;
-        }
-
-        public String getTipoUsuario() {
-                return tipoUsuario;
-        }
-
-        public void setTipoUsuario(String tipoUsuario) {
-                this.tipoUsuario = tipoUsuario;
         }
 }

@@ -104,4 +104,14 @@ public class UsuarioRepository {
 
         return jdbcTemplate.update(sql, id) > 0;
     }
+
+
+    // Método que insere a atualização no banco.
+    public boolean atualizarTipoUsuario(Integer id, String tipoUsuario) {
+
+        String sql = "UPDATE usuario SET tipo_usuario = ? WHERE id = ?";
+
+        return jdbcTemplate.update(sql, tipoUsuario, id) > 0;
+    }
+
 }

@@ -10,9 +10,12 @@ public class Usuario {
     private String telefone;
     private String email;
     private String senha;
+    private String tipoUsuario;
+
+    // Campos preenchidos automaticamente.
     private Boolean ativo;
     private LocalDate dtCadastro;
-    private String tipoUsuario;
+
 
     public Usuario() {
     }

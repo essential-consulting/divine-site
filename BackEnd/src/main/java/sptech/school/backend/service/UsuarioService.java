@@ -1,10 +1,17 @@
 package sptech.school.backend.service;
 
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import sptech.school.backend.config.GerenciadorTokenJwt;
 import sptech.school.backend.dto.LoginRequestDto;
 import sptech.school.backend.dto.UsuarioRequestDto;
 import sptech.school.backend.dto.UsuarioResponseDto;
+import sptech.school.backend.dto.UsuarioTokenDto;
 import sptech.school.backend.entity.Usuario;
 import sptech.school.backend.exception.UsuarioNaoEncontradoException;
 import sptech.school.backend.mapper.UsuarioMapper;
@@ -18,13 +25,19 @@ public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+    private final AuthenticationManager authenticationManager;
+    private final GerenciadorTokenJwt gerenciadorTokenJwt;
 
     public UsuarioService(
             UsuarioRepository usuarioRepository,
-            PasswordEncoder passwordEncoder
+            PasswordEncoder passwordEncoder,
+            AuthenticationManager authenticationManager,
+            GerenciadorTokenJwt gerenciadorTokenJwt
     ) {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
+        this.authenticationManager = authenticationManager;
+        this.gerenciadorTokenJwt = gerenciadorTokenJwt;
     }
 
     public List<UsuarioResponseDto> listar() {
@@ -37,90 +50,126 @@ public class UsuarioService {
     public UsuarioResponseDto buscarPorId(Integer id) {
         Usuario usuario = usuarioRepository.buscarPorId(id)
                 .orElseThrow(() ->
-                        new UsuarioNaoEncontradoException("Usuário não encontrado"));
+                        new UsuarioNaoEncontradoException("Usuário não encontrado")
+                );
 
         return UsuarioMapper.toResponse(usuario);
     }
 
+
     public UsuarioResponseDto cadastrar(UsuarioRequestDto dto) {
-        if (dto.getSenha() == null || dto.getSenha().isBlank()) {
-            throw new IllegalArgumentException("A senha é obrigatória");
-        }
 
         if (usuarioRepository.buscarPorEmail(dto.getEmail()).isPresent()) {
-            throw new IllegalArgumentException("E-mail já cadastrado");
+            throw new IllegalArgumentException("Email já cadastrado");
         }
 
         Usuario usuario = UsuarioMapper.toEntity(dto);
 
-        usuario.setSenha(passwordEncoder.encode(dto.getSenha()));
+        // Valor padrão para usuários..
+        usuario.setTipoUsuario("USUARIO");
         usuario.setAtivo(true);
         usuario.setDtCadastro(LocalDate.now());
 
-        if (usuario.getTipoUsuario() == null || usuario.getTipoUsuario().isBlank()) {
-            usuario.setTipoUsuario("USUARIO");
-        }
+        usuario.setSenha(passwordEncoder.encode(usuario.getSenha()));
 
         Integer id = usuarioRepository.cadastrar(usuario);
+
         usuario.setId(id);
 
         return UsuarioMapper.toResponse(usuario);
     }
 
-    public UsuarioResponseDto atualizar(Integer id, UsuarioRequestDto dto) {
-        Usuario usuario = usuarioRepository.buscarPorId(id)
-                .orElseThrow(() ->
-                        new UsuarioNaoEncontradoException("Usuário não encontrado"));
 
-        if (usuarioRepository.buscarPorEmail(dto.getEmail())
-                .filter(outro -> !outro.getId().equals(id))
-                .isPresent()) {
-            throw new IllegalArgumentException("E-mail já cadastrado");
-        }
+    public UsuarioResponseDto atualizar(Integer id, UsuarioRequestDto dto) {
+
+        Usuario usuarioExistente = usuarioRepository.buscarPorId(id)
+                .orElseThrow(() ->
+                        new UsuarioNaoEncontradoException("Usuário não encontrado")
+                );
 
         Usuario usuarioAtualizado = UsuarioMapper.toEntity(dto);
 
         usuarioAtualizado.setId(id);
-        usuarioAtualizado.setDtCadastro(usuario.getDtCadastro());
 
         if (dto.getSenha() == null || dto.getSenha().isBlank()) {
-            usuarioAtualizado.setSenha(usuario.getSenha());
+            usuarioAtualizado.setSenha(usuarioExistente.getSenha());
         } else {
-            usuarioAtualizado.setSenha(passwordEncoder.encode(dto.getSenha()));
+            usuarioAtualizado.setSenha(
+                    passwordEncoder.encode(dto.getSenha())
+            );
         }
 
-        if (dto.getAtivo() == null) {
-            usuarioAtualizado.setAtivo(usuario.getAtivo());
-        }
+        usuarioAtualizado.setAtivo(usuarioExistente.getAtivo());
+        usuarioAtualizado.setTipoUsuario(usuarioExistente.getTipoUsuario());
+        usuarioAtualizado.setDtCadastro(usuarioExistente.getDtCadastro());
 
-        if (dto.getTipoUsuario() == null || dto.getTipoUsuario().isBlank()) {
-            usuarioAtualizado.setTipoUsuario(usuario.getTipoUsuario());
-        }
+        boolean atualizado = usuarioRepository.atualizar(
+                id,
+                usuarioAtualizado
+        );
 
-        usuarioRepository.atualizar(id, usuarioAtualizado);
+        if (!atualizado) {
+            throw new UsuarioNaoEncontradoException(
+                    "Não foi possível atualizar o usuário"
+            );
+        }
 
         return UsuarioMapper.toResponse(usuarioAtualizado);
     }
 
     public void excluir(Integer id) {
-        if (!usuarioRepository.excluir(id)) {
-            throw new UsuarioNaoEncontradoException("Usuário não encontrado");
+        boolean excluido = usuarioRepository.excluir(id);
+
+        if (!excluido) {
+            throw new UsuarioNaoEncontradoException(
+                    "Usuário não encontrado"
+            );
         }
     }
 
-    public UsuarioResponseDto logar(LoginRequestDto dto) {
+    public UsuarioTokenDto logar(LoginRequestDto dto) {
+        UsernamePasswordAuthenticationToken credenciais =
+                new UsernamePasswordAuthenticationToken(
+                        dto.getEmail(),
+                        dto.getSenha()
+                );
+
+        Authentication autenticacao =
+                authenticationManager.authenticate(credenciais);
+
+        SecurityContextHolder.getContext()
+                .setAuthentication(autenticacao);
+
         Usuario usuario = usuarioRepository.buscarPorEmail(dto.getEmail())
                 .orElseThrow(() ->
-                        new IllegalArgumentException("E-mail ou senha inválidos"));
+                        new IllegalArgumentException(
+                                "E-mail ou senha inválidos"
+                        )
+                );
 
-        if (!passwordEncoder.matches(dto.getSenha(), usuario.getSenha())) {
-            throw new IllegalArgumentException("E-mail ou senha inválidos");
-        }
+        String token = gerenciadorTokenJwt.generateToken(autenticacao);
 
-        if (Boolean.FALSE.equals(usuario.getAtivo())) {
-            throw new IllegalArgumentException("Usuário inativo");
-        }
+        UsuarioTokenDto resposta = new UsuarioTokenDto();
+        resposta.setUserId(usuario.getId());
+        resposta.setNome(usuario.getNome());
+        resposta.setEmail(usuario.getEmail());
+        resposta.setToken(token);
 
-        return UsuarioMapper.toResponse(usuario);
+        return resposta;
     }
+
+    // Método de alteração de tipos de usuário
+    public void alterarTipoUsuario(Integer id, String tipoUsuario) {
+
+        if (!tipoUsuario.equals("ADMIN") && !tipoUsuario.equals("USUARIO")) {
+            throw new IllegalArgumentException("Tipo de usuário inválido");
+        }
+
+        if (usuarioRepository.buscarPorId(id).isEmpty()) {
+            throw new UsuarioNaoEncontradoException("Usuário não encontrado");
+        }
+
+        usuarioRepository.atualizarTipoUsuario(id, tipoUsuario);
+    }
+
 }
