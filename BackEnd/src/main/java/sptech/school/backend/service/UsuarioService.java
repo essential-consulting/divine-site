@@ -8,10 +8,10 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import sptech.school.backend.config.GerenciadorTokenJwt;
-import sptech.school.backend.dto.LoginRequestDto;
-import sptech.school.backend.dto.UsuarioRequestDto;
-import sptech.school.backend.dto.UsuarioResponseDto;
-import sptech.school.backend.dto.UsuarioTokenDto;
+import sptech.school.backend.dto.usuario.LoginRequestDto;
+import sptech.school.backend.dto.usuario.UsuarioRequestDto;
+import sptech.school.backend.dto.usuario.UsuarioResponseDto;
+import sptech.school.backend.dto.usuario.UsuarioTokenDto;
 import sptech.school.backend.entity.Usuario;
 import sptech.school.backend.exception.UsuarioNaoEncontradoException;
 import sptech.school.backend.mapper.UsuarioMapper;

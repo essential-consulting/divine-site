@@ -1,8 +1,8 @@
 
 package sptech.school.backend.mapper;
 
-import sptech.school.backend.dto.UsuarioRequestDto;
-import sptech.school.backend.dto.UsuarioResponseDto;
+import sptech.school.backend.dto.usuario.UsuarioRequestDto;
+import sptech.school.backend.dto.usuario.UsuarioResponseDto;
 import sptech.school.backend.entity.Usuario;
 
 public class UsuarioMapper {

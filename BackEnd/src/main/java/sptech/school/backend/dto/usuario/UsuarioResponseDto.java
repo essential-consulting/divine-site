@@ -1,4 +1,4 @@
-package sptech.school.backend.dto;
+package sptech.school.backend.dto.usuario;
 
 import java.time.LocalDate;
 

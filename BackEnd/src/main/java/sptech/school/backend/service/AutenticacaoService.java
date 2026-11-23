@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 
 import sptech.school.backend.entity.Usuario;
 import sptech.school.backend.repository.UsuarioRepository;
-import sptech.school.backend.dto.UsuarioDetalhesDto;
+import sptech.school.backend.dto.usuario.UsuarioDetalhesDto;
 
 import java.util.Optional;
 

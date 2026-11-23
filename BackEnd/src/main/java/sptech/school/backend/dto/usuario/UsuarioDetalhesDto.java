@@ -1,4 +1,4 @@
-package sptech.school.backend.dto;
+package sptech.school.backend.dto.usuario;
 
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;

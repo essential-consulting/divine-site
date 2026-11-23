@@ -7,7 +7,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.annotation.*;
 
-import sptech.school.backend.dto.*;
+import sptech.school.backend.dto.usuario.*;
 import sptech.school.backend.exception.UsuarioNaoEncontradoException;
 import sptech.school.backend.service.UsuarioService;
 

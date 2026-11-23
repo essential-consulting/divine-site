@@ -1,5 +1,5 @@
 
-package sptech.school.backend.dto;
+package sptech.school.backend.dto.usuario;
 
 public class UsuarioTokenDto {
 
