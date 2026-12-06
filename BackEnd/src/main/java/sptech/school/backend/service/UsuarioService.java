@@ -8,6 +8,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import sptech.school.backend.config.GerenciadorTokenJwt;
+import sptech.school.backend.dto.usuario.FuncionarioRequestDto;
 import sptech.school.backend.dto.usuario.LoginRequestDto;
 import sptech.school.backend.dto.usuario.UsuarioRequestDto;
 import sptech.school.backend.dto.usuario.UsuarioResponseDto;
@@ -56,7 +57,6 @@ public class UsuarioService {
         return UsuarioMapper.toResponse(usuario);
     }
 
-
     public UsuarioResponseDto cadastrar(UsuarioRequestDto dto) {
 
         if (dto.getSenha() == null || dto.getSenha().isBlank()) {
@@ -69,8 +69,10 @@ public class UsuarioService {
 
         Usuario usuario = UsuarioMapper.toEntity(dto);
 
-        // Valor padrão para usuários..
+        // Cadastro público entra como colaborador com acesso aos dois ambientes.
         usuario.setTipoUsuario("USUARIO");
+        usuario.setTipoAcesso("AMBOS");
+        usuario.setCargo("Colaborador(a)");
         usuario.setAtivo(true);
         usuario.setDtCadastro(LocalDate.now());
 
@@ -82,7 +84,6 @@ public class UsuarioService {
 
         return UsuarioMapper.toResponse(usuario);
     }
-
 
     public UsuarioResponseDto atualizar(Integer id, UsuarioRequestDto dto) {
 
@@ -111,6 +112,8 @@ public class UsuarioService {
 
         usuarioAtualizado.setAtivo(usuarioExistente.getAtivo());
         usuarioAtualizado.setTipoUsuario(usuarioExistente.getTipoUsuario());
+        usuarioAtualizado.setTipoAcesso(usuarioExistente.getTipoAcesso());
+        usuarioAtualizado.setCargo(usuarioExistente.getCargo());
         usuarioAtualizado.setDtCadastro(usuarioExistente.getDtCadastro());
 
         boolean atualizado = usuarioRepository.atualizar(
@@ -164,8 +167,96 @@ public class UsuarioService {
         resposta.setNome(usuario.getNome());
         resposta.setEmail(usuario.getEmail());
         resposta.setToken(token);
+        resposta.setTipoUsuario(usuario.getTipoUsuario());
+        resposta.setTipoAcesso(usuario.getTipoAcesso());
+        resposta.setCargo(usuario.getCargo());
 
         return resposta;
+    }
+
+    // ---------- Funcionários (CRUD do painel) ----------
+
+    public List<UsuarioResponseDto> listarFuncionarios() {
+        return listar();
+    }
+
+    public UsuarioResponseDto cadastrarFuncionario(FuncionarioRequestDto dto) {
+        if (usuarioRepository.buscarPorEmail(dto.getEmail()).isPresent()) {
+            throw new IllegalArgumentException("Email já cadastrado");
+        }
+
+        if (dto.getSenha() == null || dto.getSenha().isBlank()) {
+            throw new IllegalArgumentException("A senha é obrigatória para novos funcionários");
+        }
+
+        Usuario usuario = new Usuario();
+        usuario.setNome(dto.getNome());
+        usuario.setSobrenome(dto.getSobrenome());
+        usuario.setTelefone(dto.getTelefone());
+        usuario.setEmail(dto.getEmail());
+        usuario.setSenha(passwordEncoder.encode(dto.getSenha()));
+        usuario.setTipoUsuario("USUARIO");
+        usuario.setTipoAcesso(normalizarAcesso(dto.getTipoAcesso()));
+        usuario.setCargo(dto.getCargo());
+        usuario.setAtivo(dto.getAtivo() == null || dto.getAtivo());
+        usuario.setDtCadastro(LocalDate.now());
+
+        Integer id = usuarioRepository.cadastrar(usuario);
+        usuario.setId(id);
+
+        return UsuarioMapper.toResponse(usuario);
+    }
+
+    public UsuarioResponseDto atualizarFuncionario(Integer id, FuncionarioRequestDto dto) {
+        Usuario existente = usuarioRepository.buscarPorId(id)
+                .orElseThrow(() ->
+                        new UsuarioNaoEncontradoException("Funcionário não encontrado")
+                );
+
+        usuarioRepository.buscarPorEmail(dto.getEmail())
+                .filter(outro -> !outro.getId().equals(id))
+                .ifPresent(outro -> {
+                    throw new IllegalArgumentException("Email já cadastrado");
+                });
+
+        existente.setNome(dto.getNome());
+        existente.setSobrenome(dto.getSobrenome());
+        existente.setTelefone(dto.getTelefone());
+        existente.setEmail(dto.getEmail());
+        existente.setTipoAcesso(normalizarAcesso(dto.getTipoAcesso()));
+        existente.setCargo(dto.getCargo());
+        existente.setAtivo(dto.getAtivo() == null ? existente.getAtivo() : dto.getAtivo());
+
+        if (dto.getSenha() != null && !dto.getSenha().isBlank()) {
+            existente.setSenha(passwordEncoder.encode(dto.getSenha()));
+        }
+
+        boolean atualizado = usuarioRepository.atualizar(id, existente);
+
+        if (!atualizado) {
+            throw new UsuarioNaoEncontradoException("Não foi possível atualizar o funcionário");
+        }
+
+        return UsuarioMapper.toResponse(existente);
+    }
+
+    public void excluirFuncionario(Integer id) {
+        excluir(id);
+    }
+
+    private String normalizarAcesso(String tipoAcesso) {
+        if (tipoAcesso == null || tipoAcesso.isBlank()) {
+            return "AMBOS";
+        }
+
+        String normalizado = tipoAcesso.trim().toUpperCase();
+        if (!normalizado.equals("LOJA")
+                && !normalizado.equals("BARRACA")
+                && !normalizado.equals("AMBOS")) {
+            throw new IllegalArgumentException("Tipo de acesso inválido");
+        }
+
+        return normalizado;
     }
 
     // Método de alteração de tipos de usuário
@@ -181,7 +272,6 @@ public class UsuarioService {
 
         usuarioRepository.atualizarTipoUsuario(id, tipoUsuario);
     }
-
     public UsuarioResponseDto alterarPermissoes(
             Integer id,
             String tipoUsuario,
@@ -197,5 +287,4 @@ public class UsuarioService {
 
         return buscarPorId(id);
     }
-
 }

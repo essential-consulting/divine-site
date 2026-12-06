@@ -6,6 +6,7 @@ public class ItemVendaResponseDto {
 
     private Integer idProduto;
     private String nomeProduto;
+    private String categoria;
     private Integer quantidade;
     private BigDecimal precoUnitario;
     private BigDecimal subtotal;
@@ -14,9 +15,15 @@ public class ItemVendaResponseDto {
     }
 
     public ItemVendaResponseDto(Integer idProduto, String nomeProduto, Integer quantidade,
-                                BigDecimal precoUnitario, BigDecimal subtotal) {
+                                 BigDecimal precoUnitario, BigDecimal subtotal) {
+        this(idProduto, nomeProduto, null, quantidade, precoUnitario, subtotal);
+    }
+
+    public ItemVendaResponseDto(Integer idProduto, String nomeProduto, String categoria,
+                                Integer quantidade, BigDecimal precoUnitario, BigDecimal subtotal) {
         this.idProduto = idProduto;
         this.nomeProduto = nomeProduto;
+        this.categoria = categoria;
         this.quantidade = quantidade;
         this.precoUnitario = precoUnitario;
         this.subtotal = subtotal;
@@ -36,6 +43,14 @@ public class ItemVendaResponseDto {
 
     public void setNomeProduto(String nomeProduto) {
         this.nomeProduto = nomeProduto;
+    }
+
+    public String getCategoria() {
+        return categoria;
+    }
+
+    public void setCategoria(String categoria) {
+        this.categoria = categoria;
     }
 
     public Integer getQuantidade() {

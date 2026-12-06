@@ -1,0 +1,98 @@
+.btn {
+  --btn-bg: var(--gold);
+  --btn-fg: var(--text-on-gold);
+  --btn-border: var(--text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.15rem;
+  padding: 0.9rem 1.65rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border: 1px solid var(--btn-border);
+  border-radius: var(--radius);
+  transition:
+    background-color 0.3s var(--ease),
+    color 0.3s var(--ease),
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -16px rgba(10, 10, 11, 0.55);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn--primary {
+  --btn-bg: var(--gold);
+  --btn-fg: var(--text-on-gold);
+  --btn-border: var(--gold);
+}
+
+.btn--primary:hover {
+  --btn-bg: var(--gold-2);
+  --btn-border: var(--gold-2);
+}
+
+.btn--secondary {
+  --btn-bg: transparent;
+  --btn-fg: var(--text);
+  --btn-border: var(--text);
+}
+
+.btn--secondary:hover {
+  --btn-bg: var(--surface-inverse);
+  --btn-fg: var(--text-on-inverse);
+}
+
+.btn--light {
+  --btn-bg: transparent;
+  --btn-fg: var(--white);
+  --btn-border: rgba(255, 255, 255, 0.55);
+}
+
+.btn--light:hover {
+  --btn-bg: var(--white);
+  --btn-fg: var(--text-on-gold);
+  --btn-border: var(--white);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+/* Textos de ação mais simples e legíveis, sem caixa alta nem espaçamento largo. */
+.btn--legivel {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+.surface-dark .btn--secondary {
+  --btn-fg: var(--white);
+  --btn-border: rgba(255, 255, 255, 0.45);
+}
+
+.surface-dark .btn--secondary:hover {
+  --btn-bg: var(--white);
+  --btn-fg: var(--text-on-gold);
+}

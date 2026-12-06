@@ -59,4 +59,21 @@ public class EstoqueRepository {
 
         return linhas > 0;
     }
+
+    public void atualizarQuantidadeMinima(
+            Integer fkLocal,
+            Integer fkProduto,
+            Integer quantidadeMinima
+    ) {
+        jdbcTemplate.update(
+                """
+                UPDATE estoque
+                SET quantidade_minima = ?
+                WHERE fk_local = ? AND fk_produto = ?
+                """,
+                quantidadeMinima,
+                fkLocal,
+                fkProduto
+        );
+    }
 }

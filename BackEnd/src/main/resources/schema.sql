@@ -1,23 +1,27 @@
 CREATE TABLE IF NOT EXISTS usuario (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    nome VARCHAR (255) NOT NULL,
-    sobrenome VARCHAR (255) NOT NULL,
+    nome VARCHAR(255) NOT NULL,
+    sobrenome VARCHAR(255) NOT NULL,
     telefone VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL,
     senha VARCHAR(255) NOT NULL,
     ativo BOOLEAN NOT NULL,
     dt_cadastro DATE NOT NULL,
-    tipo_usuario VARCHAR(255)
+    tipo_usuario VARCHAR(255),
+    tipo_acesso VARCHAR(20) NOT NULL DEFAULT 'AMBOS',
+    cargo VARCHAR(120)
 );
 
-
 CREATE TABLE IF NOT EXISTS produto (
-                                       id INT AUTO_INCREMENT PRIMARY KEY,
-                                       nome VARCHAR(255) NOT NULL,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL,
     preco_venda DOUBLE NOT NULL,
-    categoria VARCHAR(255) NOT NULL
-    );
-
+    categoria VARCHAR(255) NOT NULL,
+    quantidade_estoque INT NOT NULL DEFAULT 0,
+    estoque_minimo INT NOT NULL DEFAULT 0,
+    tipo_acesso VARCHAR(20) NOT NULL DEFAULT 'AMBOS',
+    imagem_url VARCHAR(1000)
+);
 
 -- Locais onde o estoque fica guardado (ex.: LOJA, BARRACA)
 CREATE TABLE IF NOT EXISTS local_estoque (
@@ -38,6 +42,15 @@ CREATE TABLE IF NOT EXISTS estoque (
     CONSTRAINT fk_estoque_local FOREIGN KEY (fk_local) REFERENCES local_estoque(id),
     CONSTRAINT fk_estoque_produto FOREIGN KEY (fk_produto) REFERENCES produto(id),
     CONSTRAINT uq_estoque_local_produto UNIQUE (fk_local, fk_produto)
+);
+
+-- Dados administrativos das barracas. O saldo físico continua em local_estoque/estoque.
+CREATE TABLE IF NOT EXISTS barraca (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(120) NOT NULL,
+    responsavel VARCHAR(120) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'ATIVA',
+    observacao VARCHAR(255)
 );
 
 

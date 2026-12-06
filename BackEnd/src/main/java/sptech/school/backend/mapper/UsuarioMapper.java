@@ -36,6 +36,8 @@ public class UsuarioMapper {
         dto.setTelefone(usuario.getTelefone());
         dto.setEmail(usuario.getEmail());
         dto.setTipoUsuario(usuario.getTipoUsuario());
+        dto.setTipoAcesso(usuario.getTipoAcesso());
+        dto.setCargo(usuario.getCargo());
         dto.setAtivo(usuario.getAtivo());
         dto.setDtCadastro(usuario.getDtCadastro());
 

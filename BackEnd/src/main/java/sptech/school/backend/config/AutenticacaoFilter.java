@@ -16,6 +16,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -73,9 +74,15 @@ public class AutenticacaoFilter extends OncePerRequestFilter {
         if (username != null
                 && SecurityContextHolder.getContext().getAuthentication() == null) {
 
-            registrarAutenticacaoNoContexto(
-                    request, username, jwtToken
-            );
+            try {
+                registrarAutenticacaoNoContexto(
+                        request, username, jwtToken
+                );
+            } catch (UsernameNotFoundException e) {
+                // Token antigo de um usuário que não existe mais: segue sem autenticar,
+                // e a rota protegida responde 401 em vez de 500.
+                LOGGER.warn("[AUTENTICACAO] Usuário do token não encontrado.");
+            }
         }
 
         filterChain.doFilter(request, response);

@@ -1,0 +1,42 @@
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.socials__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  color: currentColor;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.72;
+  transition:
+    opacity 0.25s var(--ease),
+    background-color 0.25s var(--ease),
+    color 0.25s var(--ease),
+    transform 0.25s var(--ease);
+}
+
+.socials__link:hover {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.socials__link span {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.socials--labels .socials__link {
+  width: auto;
+  height: 2.6rem;
+  padding-inline: 0.9rem;
+  border-radius: var(--radius);
+}

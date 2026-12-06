@@ -12,8 +12,10 @@ import java.util.List;
 
 public class VendaRequestDto {
 
-    @NotNull
     private Integer fkLocalEstoque;
+
+    @Pattern(regexp = "LOJA|BARRACA", message = "Tipo de local inválido")
+    private String tipoLocalEstoque;
 
     @NotBlank
     @Pattern(regexp = "DINHEIRO|PIX|CARTAO_CREDITO|CARTAO_DEBITO")
@@ -35,6 +37,14 @@ public class VendaRequestDto {
 
     public void setFkLocalEstoque(Integer fkLocalEstoque) {
         this.fkLocalEstoque = fkLocalEstoque;
+    }
+
+    public String getTipoLocalEstoque() {
+        return tipoLocalEstoque;
+    }
+
+    public void setTipoLocalEstoque(String tipoLocalEstoque) {
+        this.tipoLocalEstoque = tipoLocalEstoque;
     }
 
     public String getFormaPagamento() {

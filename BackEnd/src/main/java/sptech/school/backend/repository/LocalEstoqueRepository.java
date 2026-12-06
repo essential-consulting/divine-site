@@ -38,4 +38,14 @@ public class LocalEstoqueRepository {
 
         return resultado.stream().findFirst();
     }
+
+    public Optional<LocalEstoque> buscarPorTipo(String tipo) {
+        String sql = "SELECT * FROM local_estoque WHERE UPPER(tipo) = UPPER(?) ORDER BY id";
+
+        return jdbcTemplate.query(
+                sql,
+                new BeanPropertyRowMapper<>(LocalEstoque.class),
+                tipo
+        ).stream().findFirst();
+    }
 }

@@ -12,6 +12,8 @@ public class UsuarioResponseDto {
     private Boolean ativo;
     private LocalDate dtCadastro;
     private String tipoUsuario;
+    private String tipoAcesso;
+    private String cargo;
 
     public UsuarioResponseDto() {
     }
@@ -24,7 +26,9 @@ public class UsuarioResponseDto {
             String email,
             Boolean ativo,
             LocalDate dtCadastro,
-            String tipoUsuario
+            String tipoUsuario,
+            String tipoAcesso,
+            String cargo
     ) {
         this.id = id;
         this.nome = nome;
@@ -34,6 +38,8 @@ public class UsuarioResponseDto {
         this.ativo = ativo;
         this.dtCadastro = dtCadastro;
         this.tipoUsuario = tipoUsuario;
+        this.tipoAcesso = tipoAcesso;
+        this.cargo = cargo;
     }
 
     public Integer getId() {
@@ -98,5 +104,21 @@ public class UsuarioResponseDto {
 
     public void setTipoUsuario(String tipoUsuario) {
         this.tipoUsuario = tipoUsuario;
+    }
+
+    public String getTipoAcesso() {
+        return tipoAcesso;
+    }
+
+    public void setTipoAcesso(String tipoAcesso) {
+        this.tipoAcesso = tipoAcesso;
+    }
+
+    public String getCargo() {
+        return cargo;
+    }
+
+    public void setCargo(String cargo) {
+        this.cargo = cargo;
     }
 }

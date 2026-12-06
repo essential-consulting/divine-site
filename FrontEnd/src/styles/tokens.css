@@ -1,0 +1,145 @@
+:root {
+  color-scheme: light;
+
+  /* Marca: preto e branco como base, amarelo da logo como destaque, cinza de apoio. */
+  --ink-fixo: #0a0a0b;
+  --ink-2: #111114;
+  --ink-3: #1a1a1e;
+
+  /* Semântica de cor: muda com o tema escolhido em Configuração. */
+  --text: #0a0a0b;
+  --text-soft: #56524a;
+  --text-on-inverse: #f7f4ee;
+  --text-on-gold: #0a0a0b;
+
+  --surface: #f7f4ee;
+  --surface-2: #efeae1;
+  --surface-card: #fbf9f5;
+  --surface-raised: #ffffff;
+  --surface-inverse: #0a0a0b;
+
+  --gold: #f2d24f;
+  --gold-2: #e3bf2e;
+  /* Dourado escuro para textos pequenos sobre fundos claros (contraste AA). */
+  --gold-ink: #5f4a00;
+  --gold-soft: #f8e9a6;
+
+  --muted: var(--text-soft);
+  --muted-2: #b8b3a9;
+
+  --line: rgba(10, 10, 11, 0.18);
+  --line-strong: rgba(10, 10, 11, 0.38);
+  --line-faint: rgba(10, 10, 11, 0.08);
+  --line-light: rgba(255, 255, 255, 0.22);
+
+  --danger: #a51f2d;
+  --danger-bg: #fbecee;
+  --success: #1f5b36;
+  --success-bg: #eaf3ec;
+
+  /* Aliases usados pelos componentes existentes. */
+  --ink: var(--text);
+  --paper: var(--surface);
+  --paper-2: var(--surface-2);
+  --cream: var(--surface-card);
+  --white: #ffffff;
+
+  --font-display: 'Playfair Display', 'Times New Roman', serif;
+  --font-body: 'Manrope', 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Consolas', monospace;
+
+  --container: 1240px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --header-h: 84px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-2: cubic-bezier(0.65, 0, 0.35, 1);
+  --shadow-soft: 0 24px 60px -30px rgba(10, 10, 11, 0.4);
+  --focus: var(--text);
+}
+
+/* Tema escuro: fundos profundos, texto claro e ouro da marca como acento. */
+:root[data-tema='escuro'] {
+  color-scheme: dark;
+
+  --text: #f4f1e9;
+  --text-soft: #b8b3a7;
+  --text-on-inverse: #f7f4ee;
+  --text-on-gold: #0a0a0b;
+
+  --surface: #0b0b0e;
+  --surface-2: #15151a;
+  --surface-card: #121216;
+  --surface-raised: #1b1b21;
+  --surface-inverse: #050506;
+
+  --gold-ink: #f2d24f;
+  --gold-soft: #342d0c;
+
+  --muted: var(--text-soft);
+  --muted-2: #c7c2b7;
+
+  --line: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 255, 255, 0.38);
+  --line-faint: rgba(255, 255, 255, 0.09);
+  --line-light: rgba(255, 255, 255, 0.22);
+
+  --danger: #ff8f9a;
+  --danger-bg: #391118;
+  --success: #83dca6;
+  --success-bg: #10291b;
+
+  --shadow-soft: 0 24px 60px -30px rgba(0, 0, 0, 0.9);
+  --focus: var(--gold);
+}
+
+/* Alto contraste: preto puro, texto branco e bordas reforçadas. */
+:root[data-tema='contraste'] {
+  color-scheme: dark;
+
+  --text: #ffffff;
+  --text-soft: #f0f0f0;
+  --text-on-inverse: #ffffff;
+  --text-on-gold: #000000;
+
+  --surface: #000000;
+  --surface-2: #0b0b0b;
+  --surface-card: #050505;
+  --surface-raised: #111111;
+  --surface-inverse: #000000;
+
+  --gold: #ffe14d;
+  --gold-2: #ffcf00;
+  --gold-ink: #ffe14d;
+  --gold-soft: #2b2500;
+
+  --muted: var(--text-soft);
+  --muted-2: #ededed;
+
+  --line: rgba(255, 255, 255, 0.55);
+  --line-strong: #ffffff;
+  --line-faint: rgba(255, 255, 255, 0.28);
+  --line-light: rgba(255, 255, 255, 0.4);
+
+  --danger: #ff9aa5;
+  --danger-bg: #2a0007;
+  --success: #8affb3;
+  --success-bg: #00230f;
+
+  --shadow-soft: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  --focus: #ffffff;
+}
+
+@media (max-width: 960px) {
+  :root {
+    --header-h: 72px;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --header-h: 66px;
+  }
+}

@@ -1,0 +1,125 @@
+/* ============================================================
+   Temas — ajustes de superfícies, contraste e componentes
+   As cores-base vivem em tokens.css; aqui ficam apenas os
+   detalhes que dependem de valores fixos ou de transparência.
+   ============================================================ */
+
+:root[data-tema='escuro'] .header--rolou,
+:root[data-tema='escuro'] .header--aberto {
+  background: rgba(11, 11, 14, 0.9);
+  box-shadow: 0 18px 40px -38px rgba(0, 0, 0, 0.9);
+}
+
+:root[data-tema='escuro'] .hero::after {
+  background:
+    radial-gradient(circle at 78% 34%, rgba(242, 210, 79, 0.16), transparent 42%),
+    radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.05), transparent 34%);
+}
+
+:root[data-tema='escuro'] .hero__palavra {
+  color: rgba(255, 255, 255, 0.045);
+}
+
+:root[data-tema='escuro'] .hero__selo {
+  background: var(--surface-raised);
+}
+
+:root[data-tema='escuro'] .dash__topbar {
+  background: rgba(11, 11, 14, 0.92);
+  box-shadow: 0 18px 40px -38px rgba(0, 0, 0, 0.9);
+}
+
+/* Chips de status com fundo claro ficam ilegíveis no escuro. */
+:root[data-tema='escuro'] .pbadge--acesso-loja,
+:root[data-tema='contraste'] .pbadge--acesso-loja {
+  color: #b5dcf2;
+  background: #122c3d;
+  border-color: rgba(181, 220, 242, 0.28);
+}
+
+/* Alertas: as bordas originais são escuras e somem nos temas escuros. */
+:root[data-tema='escuro'] .alert--error,
+:root[data-tema='contraste'] .alert--error {
+  border-color: var(--danger);
+}
+
+:root[data-tema='escuro'] .alert--success,
+:root[data-tema='contraste'] .alert--success {
+  border-color: var(--success);
+}
+
+:root[data-tema='contraste'] .pbadge--ok,
+:root[data-tema='contraste'] .pbadge--baixo,
+:root[data-tema='contraste'] .pbadge--esgotado,
+:root[data-tema='contraste'] .pbadge--off,
+:root[data-tema='contraste'] .pbadge--local,
+:root[data-tema='contraste'] .pbadge--acesso-ambos {
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Alto contraste: remove brilhos decorativos e reforça o foco. */
+:root[data-tema='contraste'] .header--rolou,
+:root[data-tema='contraste'] .header--aberto {
+  background: #000000;
+  border-bottom-color: #ffffff;
+  box-shadow: none;
+}
+
+:root[data-tema='contraste'] .hero::after,
+:root[data-tema='contraste'] .missao::before,
+:root[data-tema='contraste'] .visita::before,
+:root[data-tema='contraste'] .visita::after,
+:root[data-tema='contraste'] .contato::before,
+:root[data-tema='contraste'] .contato::after,
+:root[data-tema='contraste'] .phero,
+:root[data-tema='contraste'] .pambiente {
+  background-image: none;
+}
+
+:root[data-tema='contraste'] .hero__palavra {
+  display: none;
+}
+
+:root[data-tema='contraste'] .phero {
+  background-color: #000000;
+  border: 1px solid #ffffff;
+}
+
+:root[data-tema='contraste'] .pambiente {
+  background-color: #000000;
+}
+
+:root[data-tema='contraste'] .dash__topbar {
+  background: #000000;
+  border-bottom-color: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+}
+
+:root[data-tema='contraste'] :focus-visible {
+  outline-width: 4px;
+}
+
+:root[data-tema='contraste'] .pbarraca--inativa {
+  opacity: 1;
+}
+
+:root[data-tema='contraste'] .btn,
+:root[data-tema='contraste'] .pbtn,
+:root[data-tema='contraste'] .picon-btn,
+:root[data-tema='contraste'] .patalho,
+:root[data-tema='contraste'] .pambiente-opcao,
+:root[data-tema='contraste'] .ptema__opcao {
+  border-width: 2px;
+}
+
+/* Barra de rolagem discreta nos temas escuros: polegar dourado e trilha transparente. */
+:root[data-tema='escuro'] *,
+:root[data-tema='contraste'] * {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(242, 210, 79, 0.45) transparent;
+  scrollbar-color: color-mix(in srgb, var(--gold) 45%, transparent) transparent;
+}
+
+:root[data-tema='contraste'] * {
+  scrollbar-color: var(--gold) transparent;
+}

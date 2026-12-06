@@ -1,4 +1,3 @@
-
 package sptech.school.backend.repository;
 
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
@@ -23,9 +22,8 @@ public class ProdutoRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-
     public List<Produto> listar() {
-        String sql = "SELECT * FROM produto";
+        String sql = "SELECT * FROM produto ORDER BY nome";
 
         return jdbcTemplate.query(
                 sql,
@@ -45,7 +43,6 @@ public class ProdutoRepository {
         return resultado.stream().findFirst();
     }
 
-
     // Busca por parte do nome, sem diferenciar maiúsculas e minúsculas.
     public List<Produto> buscarPorNome(String nome) {
         String sql = "SELECT * FROM produto WHERE LOWER(nome) LIKE LOWER(?) ORDER BY nome";
@@ -59,8 +56,9 @@ public class ProdutoRepository {
 
     public Integer cadastrar(Produto produto) {
         String sql = """
-                INSERT INTO produto (nome, preco_venda, categoria)
-                VALUES (?, ?, ?)
+                INSERT INTO produto
+                (nome, preco_venda, categoria, quantidade_estoque, estoque_minimo, tipo_acesso, imagem_url)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
                 """;
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
@@ -74,6 +72,10 @@ public class ProdutoRepository {
             ps.setString(1, produto.getNome());
             ps.setDouble(2, produto.getPrecoVenda());
             ps.setString(3, produto.getCategoria());
+            ps.setInt(4, produto.getQuantidadeEstoque());
+            ps.setInt(5, produto.getEstoqueMinimo());
+            ps.setString(6, produto.getTipoAcesso());
+            ps.setString(7, produto.getImagemUrl());
 
             return ps;
         }, keyHolder);
@@ -84,7 +86,8 @@ public class ProdutoRepository {
     public boolean atualizar(Produto produto) {
         String sql = """
                 UPDATE produto
-                SET nome = ?, preco_venda = ?, categoria = ?
+                SET nome = ?, preco_venda = ?, categoria = ?, quantidade_estoque = ?,
+                    estoque_minimo = ?, tipo_acesso = ?, imagem_url = ?
                 WHERE id = ?
                 """;
 
@@ -93,6 +96,10 @@ public class ProdutoRepository {
                 produto.getNome(),
                 produto.getPrecoVenda(),
                 produto.getCategoria(),
+                produto.getQuantidadeEstoque(),
+                produto.getEstoqueMinimo(),
+                produto.getTipoAcesso(),
+                produto.getImagemUrl(),
                 produto.getId()
         );
 
@@ -117,6 +124,26 @@ public class ProdutoRepository {
                 id,
                 id
         ));
+    }
+
+    /**
+     * Mantém o resumo usado pelo painel alinhado ao estoque normalizado por local.
+     */
+    public void sincronizarEstoque(Integer id) {
+        String sql = """
+                UPDATE produto
+                SET quantidade_estoque = COALESCE(
+                        (SELECT SUM(e.quantidade) FROM estoque e WHERE e.fk_produto = produto.id),
+                        0
+                    ),
+                    estoque_minimo = COALESCE(
+                        (SELECT MAX(e.quantidade_minima) FROM estoque e WHERE e.fk_produto = produto.id),
+                        0
+                    )
+                WHERE id = ?
+                """;
+
+        jdbcTemplate.update(sql, id);
     }
 
     public boolean excluir(Integer id) {

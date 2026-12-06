@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" width="720" height="900" role="img" aria-labelledby="titulo-origem-veu">
+  <title id="titulo-origem-veu">Ilustração de uma mulher com véu, vista de costas, em um ambiente sereno de igreja</title>
+  <defs>
+    <linearGradient id="fundo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22222a"/>
+      <stop offset="0.55" stop-color="#191920"/>
+      <stop offset="1" stop-color="#111116"/>
+    </linearGradient>
+    <linearGradient id="janela" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7f1e3"/>
+      <stop offset="0.5" stop-color="#e8dfcc"/>
+      <stop offset="1" stop-color="#b9ad96"/>
+    </linearGradient>
+    <linearGradient id="veu" x1="0" y1="0" x2="0.35" y2="1">
+      <stop offset="0" stop-color="#fffdf7"/>
+      <stop offset="0.45" stop-color="#f2ebdd"/>
+      <stop offset="1" stop-color="#d3c7b0"/>
+    </linearGradient>
+    <linearGradient id="veu-sombra" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#efe7d7"/>
+      <stop offset="0.6" stop-color="#ded2bc"/>
+      <stop offset="1" stop-color="#b9ac94"/>
+    </linearGradient>
+    <linearGradient id="vestido" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#1b1b22"/>
+      <stop offset="1" stop-color="#0a0a0d"/>
+    </linearGradient>
+    <radialGradient id="luz" cx="0.5" cy="0.38" r="0.62">
+      <stop offset="0" stop-color="#f2d24f" stop-opacity="0.34"/>
+      <stop offset="0.6" stop-color="#f2d24f" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#f2d24f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="renda" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="2" fill="#ffffff" fill-opacity="0.5"/>
+      <circle cx="0" cy="0" r="1.15" fill="#ffffff" fill-opacity="0.42"/>
+      <circle cx="24" cy="24" r="1.15" fill="#ffffff" fill-opacity="0.42"/>
+      <path d="M0 12 Q6 6 12 12 T24 12" fill="none" stroke="#ffffff" stroke-opacity="0.24" stroke-width="0.7"/>
+    </pattern>
+    <filter id="suave" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="0.4"/>
+    </filter>
+  </defs>
+
+  <rect width="720" height="900" fill="url(#fundo)"/>
+
+  <!-- janela em arco e luz -->
+  <path d="M128 812 V382 A232 232 0 0 1 592 382 V812 Z" fill="url(#janela)" opacity="0.16"/>
+  <path d="M150 812 V386 A210 210 0 0 1 570 386 V812 Z" fill="none" stroke="#f2d24f" stroke-opacity="0.32" stroke-width="1.2"/>
+  <path d="M182 812 V392 A178 178 0 0 1 538 392 V812 Z" fill="none" stroke="#f2d24f" stroke-opacity="0.18" stroke-width="1"/>
+  <line x1="360" y1="214" x2="360" y2="812" stroke="#f2d24f" stroke-opacity="0.14" stroke-width="1"/>
+  <line x1="182" y1="470" x2="538" y2="470" stroke="#f2d24f" stroke-opacity="0.12" stroke-width="1"/>
+  <circle cx="360" cy="330" r="170" fill="url(#luz)"/>
+
+  <!-- piso e sombra -->
+  <path d="M60 812 H660" stroke="#f2d24f" stroke-opacity="0.22" stroke-width="1.2"/>
+  <ellipse cx="360" cy="818" rx="210" ry="24" fill="#000000" opacity="0.34"/>
+
+  <!-- figura: corpo -->
+  <path d="M360 452 C 294 452 262 492 246 546 C 232 594 222 704 216 824 H 504 C 498 704 488 594 474 546 C 458 492 426 452 360 452 Z" fill="url(#vestido)"/>
+
+  <!-- caimento do véu sobre os ombros -->
+  <path d="M360 424 C 300 424 262 462 244 516 C 226 570 216 654 211 731 C 239 751 271 761 300 764 L 300 640 C 300 590 316 540 360 520 C 404 540 420 590 420 640 L 420 764 C 449 761 481 751 509 731 C 504 654 494 570 476 516 C 458 462 420 424 360 424 Z" fill="url(#veu-sombra)" opacity="0.97"/>
+  <path d="M360 424 C 300 424 262 462 244 516 C 226 570 216 654 211 731 C 239 751 271 761 300 764 L 300 640 C 300 590 316 540 360 520 C 404 540 420 590 420 640 L 420 764 C 449 761 481 751 509 731 C 504 654 494 570 476 516 C 458 462 420 424 360 424 Z" fill="url(#renda)" opacity="0.5"/>
+
+  <!-- cabeça coberta pelo véu -->
+  <path d="M360 196 C 290 196 250 250 250 318 C 250 374 278 418 314 442 L 406 442 C 442 418 470 374 470 318 C 470 250 430 196 360 196 Z" fill="url(#veu)"/>
+  <path d="M360 196 C 290 196 250 250 250 318 C 250 374 278 418 314 442 L 406 442 C 442 418 470 374 470 318 C 470 250 430 196 360 196 Z" fill="url(#renda)" opacity="0.62"/>
+
+  <!-- sombra interna do véu, dando volume -->
+  <path d="M330 206 C 292 222 274 266 276 312 C 278 356 294 392 318 414 C 330 392 338 360 340 322 C 342 282 338 240 330 206 Z" fill="#ffffff" opacity="0.18"/>
+  <path d="M404 226 C 434 248 446 288 442 330 C 438 372 420 406 400 426 C 410 394 414 358 413 320 C 412 282 410 250 404 226 Z" fill="#8b7f69" opacity="0.16"/>
+
+  <!-- cabelo aparecendo na nuca -->
+  <path d="M330 414 C 342 430 378 430 390 414 L 396 438 C 380 452 340 452 324 438 Z" fill="#0c0c10"/>
+
+  <!-- broche que prende o véu -->
+  <circle cx="360" cy="474" r="12" fill="#0a0a0b" opacity="0.2"/>
+  <circle cx="360" cy="470" r="10.5" fill="#f2d24f"/>
+  <circle cx="360" cy="470" r="6.2" fill="none" stroke="#0a0a0b" stroke-width="1.4"/>
+  <circle cx="360" cy="470" r="2.1" fill="#0a0a0b"/>
+
+  <!-- barra de renda do véu -->
+  <g fill="url(#veu)" opacity="0.95">
+    <circle cx="216" cy="731" r="13"/>
+    <circle cx="240" cy="736" r="13"/>
+    <circle cx="264" cy="740" r="13"/>
+    <circle cx="288" cy="743" r="13"/>
+    <circle cx="312" cy="745" r="13"/>
+    <circle cx="336" cy="746" r="13"/>
+    <circle cx="360" cy="746" r="13"/>
+    <circle cx="384" cy="746" r="13"/>
+    <circle cx="408" cy="745" r="13"/>
+    <circle cx="432" cy="743" r="13"/>
+    <circle cx="456" cy="740" r="13"/>
+    <circle cx="480" cy="736" r="13"/>
+    <circle cx="504" cy="731" r="13"/>
+  </g>
+  <g fill="none" stroke="#f2d24f" stroke-opacity="0.35" stroke-width="0.9">
+    <circle cx="216" cy="731" r="6"/>
+    <circle cx="264" cy="740" r="6"/>
+    <circle cx="312" cy="745" r="6"/>
+    <circle cx="360" cy="746" r="6"/>
+    <circle cx="408" cy="745" r="6"/>
+    <circle cx="456" cy="740" r="6"/>
+    <circle cx="504" cy="731" r="6"/>
+  </g>
+
+  <!-- detalhes de renda no véu -->
+  <g stroke="#ffffff" stroke-opacity="0.26" stroke-width="0.8" fill="none">
+    <path d="M286 300 Q300 282 314 300 T342 300 T370 300 T398 300 T426 300"/>
+    <path d="M292 336 Q306 318 320 336 T348 336 T376 336 T404 336 T432 336"/>
+  </g>
+  <g fill="#ffffff" fill-opacity="0.3">
+    <circle cx="300" cy="300" r="2"/>
+    <circle cx="328" cy="300" r="2"/>
+    <circle cx="356" cy="300" r="2"/>
+    <circle cx="384" cy="300" r="2"/>
+    <circle cx="412" cy="300" r="2"/>
+    <circle cx="306" cy="336" r="2"/>
+    <circle cx="334" cy="336" r="2"/>
+    <circle cx="362" cy="336" r="2"/>
+    <circle cx="390" cy="336" r="2"/>
+    <circle cx="418" cy="336" r="2"/>
+  </g>
+
+  <!-- pontos de luz -->
+  <g fill="#f2d24f">
+    <circle cx="152" cy="196" r="1.8" opacity="0.7"/>
+    <circle cx="588" cy="248" r="1.4" opacity="0.55"/>
+    <circle cx="612" cy="414" r="2" opacity="0.4"/>
+    <circle cx="110" cy="536" r="1.4" opacity="0.45"/>
+  </g>
+</svg>
