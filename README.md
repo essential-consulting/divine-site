@@ -25,13 +25,14 @@ Controller -> Service -> Repository -> Banco de dados
 - **Mapper:** converte Entity para DTO e DTO para Entity.
 
 Essa escolha mantém os endpoints, regras e consultas atuais, permitindo uma
-migração incremental com baixo risco. Consulte
-[`BackEnd/ARCHITECTURE.md`](BackEnd/ARCHITECTURE.md) antes de adicionar uma
-nova funcionalidade.
+migração incremental com baixo risco.
 
 ## Executando o backend
 
 Requisitos: Java 21.
+
+Configure `DB_URL`, `DB_USERNAME`, `DB_PASSWORD` e `JWT_SECRET` no ambiente
+antes de iniciar a aplicação. `JWT_SECRET` deve ser uma chave Base64 segura.
 
 No Windows:
 
