@@ -1,4 +1,3 @@
-
 package sptech.school.backend.mapper;
 
 import sptech.school.backend.dto.estoque.EstoqueResponseDto;
@@ -16,7 +15,11 @@ public class ProdutoMapper {
                 null,
                 dto.getNome(),
                 dto.getPrecoVenda(),
-                dto.getCategoria()
+                dto.getCategoria(),
+                dto.getQuantidadeEstoque() == null ? 0 : dto.getQuantidadeEstoque(),
+                dto.getEstoqueMinimo() == null ? 0 : dto.getEstoqueMinimo(),
+                dto.getTipoAcesso() == null ? "AMBOS" : dto.getTipoAcesso(),
+                dto.getImagemUrl()
         );
     }
 
@@ -25,7 +28,11 @@ public class ProdutoMapper {
                 produto.getId(),
                 produto.getNome(),
                 produto.getPrecoVenda(),
-                produto.getCategoria()
+                produto.getCategoria(),
+                produto.getQuantidadeEstoque(),
+                produto.getEstoqueMinimo(),
+                produto.getTipoAcesso(),
+                produto.getImagemUrl()
         );
     }
 

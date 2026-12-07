@@ -26,6 +26,11 @@ public class VendaController {
         this.vendaService = vendaService;
     }
 
+    @GetMapping
+    public ResponseEntity<List<VendaResponseDto>> listar() {
+        return ResponseEntity.ok(vendaService.listar());
+    }
+
     @PostMapping
     public ResponseEntity<VendaResponseDto> registrar(
             @RequestBody @Valid VendaRequestDto dto,

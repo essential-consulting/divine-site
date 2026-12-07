@@ -1,0 +1,120 @@
+.missao {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(4.5rem, 9vw, 8rem);
+}
+
+.missao::before {
+  content: '';
+  position: absolute;
+  top: -12rem;
+  right: -10rem;
+  width: 34rem;
+  height: 34rem;
+  border: 1px solid rgba(242, 210, 79, 0.18);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.missao__topo {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 0.34fr 1.66fr;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  border-bottom: 1px solid var(--line-light);
+}
+
+.missao__declaracao {
+  max-width: 52rem;
+  font-size: clamp(2.2rem, 4.6vw, 4.25rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--text-on-inverse);
+}
+
+.missao__declaracao em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.missao__corpo {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  padding-top: clamp(2.75rem, 5vw, 4.5rem);
+}
+
+.missao__texto {
+  display: grid;
+  gap: 1.2rem;
+  align-content: start;
+  font-size: 1.05rem;
+  line-height: 1.72;
+  color: var(--muted-2);
+}
+
+.missao__pilares {
+  display: grid;
+  gap: 0;
+}
+
+.missao__pilar {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: 1.5rem;
+  padding-block: 1.6rem;
+  border-top: 1px solid var(--line-light);
+}
+
+.missao__pilar:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.missao__pilar:last-child {
+  padding-bottom: 0;
+}
+
+.missao__pilar dt {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.1vw, 1.8rem);
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--text-on-inverse);
+}
+
+.missao__pilar-numero {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-style: normal;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.missao__pilar dd {
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--muted-2);
+}
+
+@media (max-width: 900px) {
+  .missao__topo,
+  .missao__corpo {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .missao__pilar {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+}

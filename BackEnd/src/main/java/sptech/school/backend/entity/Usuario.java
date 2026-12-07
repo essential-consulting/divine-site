@@ -12,6 +12,10 @@ public class Usuario {
     private String senha;
     private String tipoUsuario;
 
+    // LOJA | BARRACA | AMBOS
+    private String tipoAcesso;
+    private String cargo;
+
     // Campos preenchidos automaticamente.
     private Boolean ativo;
     private LocalDate dtCadastro;
@@ -90,5 +94,21 @@ public class Usuario {
 
     public void setTipoUsuario(String tipoUsuario) {
         this.tipoUsuario = tipoUsuario;
+    }
+
+    public String getTipoAcesso() {
+        return tipoAcesso;
+    }
+
+    public void setTipoAcesso(String tipoAcesso) {
+        this.tipoAcesso = tipoAcesso;
+    }
+
+    public String getCargo() {
+        return cargo;
+    }
+
+    public void setCargo(String cargo) {
+        this.cargo = cargo;
     }
 }

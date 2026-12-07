@@ -1,0 +1,115 @@
+.variedade {
+  background: var(--cream);
+}
+
+.variedade__cabeca {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: end;
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.variedade__cabeca h2 {
+  margin-top: 1.2rem;
+  font-size: clamp(2.5rem, 5vw, 4.85rem);
+}
+
+.variedade__apoio {
+  max-width: 24rem;
+  padding-bottom: 0.6rem;
+}
+
+.variedade__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.variedade__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 15rem;
+  padding: clamp(1.4rem, 2.2vw, 1.9rem);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.4s var(--ease);
+}
+
+.variedade__item:hover {
+  background: var(--paper-2);
+}
+
+.variedade__numero {
+  position: absolute;
+  top: clamp(1.4rem, 2.2vw, 1.9rem);
+  right: clamp(1.4rem, 2.2vw, 1.9rem);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  color: var(--muted);
+}
+
+.variedade__icone {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: auto;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition:
+    color 0.35s var(--ease),
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+
+.variedade__item:hover .variedade__icone {
+  color: var(--text-on-gold);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.variedade__item h3 {
+  margin-top: 1.5rem;
+  font-size: clamp(1.3rem, 1.7vw, 1.52rem);
+  font-weight: 500;
+}
+
+.variedade__item p {
+  margin-top: 0.55rem;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+@media (max-width: 980px) {
+  .variedade__cabeca {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .variedade__apoio {
+    max-width: 34rem;
+    padding-bottom: 0;
+  }
+
+  .variedade__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .variedade__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .variedade__item {
+    min-height: 12.5rem;
+  }
+}

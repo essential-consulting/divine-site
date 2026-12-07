@@ -6,6 +6,8 @@ import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
 import sptech.school.backend.dto.venda.TotalPorFuncionarioResponseDto;
+import sptech.school.backend.dto.venda.ItemVendaResponseDto;
+import sptech.school.backend.dto.venda.VendaResponseDto;
 import sptech.school.backend.entity.ItemVenda;
 import sptech.school.backend.entity.Venda;
 
@@ -15,7 +17,9 @@ import java.sql.Statement;
 import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 @Repository
 public class VendaRepository {
@@ -52,6 +56,90 @@ public class VendaRepository {
         }, keyHolder);
 
         return keyHolder.getKey().intValue();
+    }
+
+    public List<VendaResponseDto> listar() {
+        String sql = """
+                SELECT v.id, v.valor_total, v.forma_pagamento, v.vendido_em, v.desconto,
+                       u.id AS id_vendedor, u.nome, u.sobrenome,
+                       le.id AS id_local, le.tipo AS local,
+                       iv.fk_produto, iv.quantidade, iv.preco_venda,
+                       p.nome AS produto_nome, p.categoria
+                FROM venda v
+                JOIN usuario u ON u.id = v.fk_usuario
+                JOIN local_estoque le ON le.id = v.fk_local_estoque
+                JOIN item_venda iv ON iv.fk_venda = v.id
+                JOIN produto p ON p.id = iv.fk_produto
+                ORDER BY v.vendido_em DESC, v.id DESC, iv.id
+                """;
+
+        return jdbcTemplate.query(sql, resultSet -> {
+            Map<Integer, VendaResponseDto> vendas = new LinkedHashMap<>();
+
+            while (resultSet.next()) {
+                int idVenda = resultSet.getInt("id");
+                VendaResponseDto venda = vendas.computeIfAbsent(idVenda, id -> {
+                    VendaResponseDto dto = new VendaResponseDto();
+                    dto.setId(id);
+                    dto.setIdVendedor(resultSetValue(resultSet, "id_vendedor"));
+                    dto.setVendedor(nomeCompleto(resultSetValue(resultSet, "nome"),
+                            resultSetValue(resultSet, "sobrenome")));
+                    dto.setIdLocalEstoque(resultSetValue(resultSet, "id_local"));
+                    dto.setLocalEstoque(resultSetValue(resultSet, "local"));
+                    dto.setFormaPagamento(resultSetValue(resultSet, "forma_pagamento"));
+                    dto.setVendidoEm(resultSetTimestamp(resultSet, "vendido_em"));
+                    dto.setDesconto(resultSetDecimal(resultSet, "desconto"));
+                    dto.setValorTotal(resultSetDecimal(resultSet, "valor_total"));
+                    dto.setSubtotal(dto.getValorTotal().add(dto.getDesconto()));
+                    dto.setTipoMovimentacao("SAIDA");
+                    dto.setItens(new ArrayList<>());
+                    return dto;
+                });
+
+                int quantidade = resultSet.getInt("quantidade");
+                BigDecimal preco = resultSet.getBigDecimal("preco_venda");
+                venda.getItens().add(new ItemVendaResponseDto(
+                        resultSet.getInt("fk_produto"),
+                        resultSet.getString("produto_nome"),
+                        resultSet.getString("categoria"),
+                        quantidade,
+                        preco,
+                        preco.multiply(BigDecimal.valueOf(quantidade))
+                ));
+            }
+
+            return new ArrayList<>(vendas.values());
+        });
+    }
+
+    private static <T> T resultSetValue(java.sql.ResultSet resultSet, String coluna) {
+        try {
+            @SuppressWarnings("unchecked")
+            T valor = (T) resultSet.getObject(coluna);
+            return valor;
+        } catch (java.sql.SQLException exception) {
+            throw new IllegalStateException(exception);
+        }
+    }
+
+    private static LocalDateTime resultSetTimestamp(java.sql.ResultSet resultSet, String coluna) {
+        try {
+            return resultSet.getTimestamp(coluna).toLocalDateTime();
+        } catch (java.sql.SQLException exception) {
+            throw new IllegalStateException(exception);
+        }
+    }
+
+    private static BigDecimal resultSetDecimal(java.sql.ResultSet resultSet, String coluna) {
+        try {
+            return resultSet.getBigDecimal(coluna);
+        } catch (java.sql.SQLException exception) {
+            throw new IllegalStateException(exception);
+        }
+    }
+
+    private static String nomeCompleto(String nome, String sobrenome) {
+        return (nome + " " + (sobrenome == null ? "" : sobrenome)).trim();
     }
 
     public Integer cadastrarItem(ItemVenda item) {

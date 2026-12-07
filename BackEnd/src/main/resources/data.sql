@@ -1,18 +1,20 @@
--- Criação de perfil de Admin
--- A senha precisa estar criptografada com BCrypt, senão o login não funciona.
--- Senha em texto: essential@2CCOK
+INSERT INTO usuario (nome, sobrenome, telefone, email, senha, tipo_usuario, ativo, dt_cadastro)
+SELECT 'Administrador',
+       'Sistema',
+       '11999999999',
+       'admin@essencial.com',
+       '$2a$10$PbHgckmTssMeg0OYv8NrwOcVBcat.iStcWqZ9N7IqrEngPSEHfjiW',
+       'ADMIN',
+       TRUE,
+       CURRENT_DATE()
+    WHERE NOT EXISTS (
+    SELECT 1 FROM usuario WHERE email = 'admin@essencial.com'
+);
 
-INSERT INTO usuario ( nome, sobrenome, telefone, email, senha, tipo_usuario, ativo, dt_cadastro)
-VALUES (     'Administrador',
-             'Sistema',
-             '11999999999',
-             'admin@essencial.com',
-             '$2a$10$PbHgckmTssMeg0OYv8NrwOcVBcat.iStcWqZ9N7IqrEngPSEHfjiW',
-             'ADMIN',
-             TRUE,
-             CURRENT_DATE()
-       );
+INSERT INTO local_estoque (tipo, rua, bairro)
+SELECT 'LOJA', NULL, NULL
+    WHERE NOT EXISTS (SELECT 1 FROM local_estoque WHERE tipo = 'LOJA');
 
--- Locais de estoque padrão
-INSERT INTO local_estoque (tipo, rua, bairro) VALUES ('LOJA', NULL, NULL);
-INSERT INTO local_estoque (tipo, rua, bairro) VALUES ('BARRACA', NULL, NULL);
+INSERT INTO local_estoque (tipo, rua, bairro)
+SELECT 'BARRACA', NULL, NULL
+    WHERE NOT EXISTS (SELECT 1 FROM local_estoque WHERE tipo = 'BARRACA');

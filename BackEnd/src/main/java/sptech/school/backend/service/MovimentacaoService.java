@@ -70,6 +70,7 @@ public class MovimentacaoService {
             estoqueRepository.adicionarQuantidade(
                     destino.getId(), produto.getId(), dto.getQuantidade()
             );
+            produtoRepository.sincronizarEstoque(produto.getId());
 
         } else {
 
@@ -102,6 +103,7 @@ public class MovimentacaoService {
             estoqueRepository.adicionarQuantidade(
                     destino.getId(), produto.getId(), dto.getQuantidade()
             );
+            produtoRepository.sincronizarEstoque(produto.getId());
         }
 
         Movimentacao movimentacao = new Movimentacao();

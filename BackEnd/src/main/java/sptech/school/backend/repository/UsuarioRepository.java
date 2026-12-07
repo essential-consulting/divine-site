@@ -18,7 +18,7 @@ public class UsuarioRepository {
     }
 
     public List<Usuario> listar() {
-        String sql = "SELECT * FROM usuario";
+        String sql = "SELECT * FROM usuario ORDER BY nome, sobrenome";
 
         return jdbcTemplate.query(
                 sql,
@@ -53,8 +53,8 @@ public class UsuarioRepository {
     public Integer cadastrar(Usuario usuario) {
         String sql = """
                 INSERT INTO usuario
-                (nome, sobrenome, telefone, email, senha, ativo, dt_cadastro, tipo_usuario)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                (nome, sobrenome, telefone, email, senha, ativo, dt_cadastro, tipo_usuario, tipo_acesso, cargo)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """;
 
         jdbcTemplate.update(
@@ -66,7 +66,9 @@ public class UsuarioRepository {
                 usuario.getSenha(),
                 usuario.getAtivo(),
                 usuario.getDtCadastro(),
-                usuario.getTipoUsuario()
+                usuario.getTipoUsuario(),
+                usuario.getTipoAcesso(),
+                usuario.getCargo()
         );
 
         return jdbcTemplate.queryForObject(
@@ -79,8 +81,8 @@ public class UsuarioRepository {
     public boolean atualizar(Integer id, Usuario usuario) {
         String sql = """
                 UPDATE usuario
-                SET nome = ?, sobrenome = ?, telefone = ?,
-                    email = ?, senha = ?, ativo = ?, tipo_usuario = ?
+                SET nome = ?, sobrenome = ?, telefone = ?, email = ?, senha = ?,
+                    ativo = ?, tipo_usuario = ?, tipo_acesso = ?, cargo = ?
                 WHERE id = ?
                 """;
 
@@ -93,6 +95,8 @@ public class UsuarioRepository {
                 usuario.getSenha(),
                 usuario.getAtivo(),
                 usuario.getTipoUsuario(),
+                usuario.getTipoAcesso(),
+                usuario.getCargo(),
                 id
         );
 
@@ -105,13 +109,9 @@ public class UsuarioRepository {
         return jdbcTemplate.update(sql, id) > 0;
     }
 
-
-    // Método que insere a atualização no banco.
     public boolean atualizarTipoUsuario(Integer id, String tipoUsuario) {
-
         String sql = "UPDATE usuario SET tipo_usuario = ? WHERE id = ?";
 
         return jdbcTemplate.update(sql, tipoUsuario, id) > 0;
     }
-
 }

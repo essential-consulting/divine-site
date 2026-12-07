@@ -1,0 +1,106 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field__label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.field__hint {
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+.field__control {
+  position: relative;
+}
+
+.field__control input {
+  width: 100%;
+  min-height: 2.85rem;
+  padding: 0.65rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  color: var(--text);
+  background: var(--surface-raised);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  transition:
+    border-color 0.25s var(--ease),
+    background-color 0.25s var(--ease),
+    box-shadow 0.25s var(--ease);
+}
+
+.field__control input::placeholder {
+  color: var(--muted);
+}
+
+.field__control input:hover {
+  border-color: var(--text);
+}
+
+.field__control input:focus {
+  outline: none;
+  background: var(--surface-raised);
+  border-color: var(--text);
+  box-shadow: 0 0 0 3px rgba(242, 210, 79, 0.45);
+}
+
+.field--erro .field__control input {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.field--erro .field__control input:focus {
+  box-shadow: 0 0 0 3px rgba(165, 31, 45, 0.18);
+}
+
+.field__control--senha input {
+  padding-right: 5.4rem;
+}
+
+.field__toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.55rem;
+  padding: 0.45rem 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  transform: translateY(-50%);
+}
+
+.field__toggle:hover {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.field__error {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--danger);
+}
+
+.field__error::before {
+  content: '— ';
+}
+
+.auth .field__label,
+.auth .field__hint {
+  color: var(--muted);
+}

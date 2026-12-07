@@ -62,7 +62,7 @@ public class VendaService {
     @Transactional
     public VendaResponseDto registrar(VendaRequestDto dto, Usuario vendedor) {
 
-        LocalEstoque local = localEstoqueRepository.buscarPorId(dto.getFkLocalEstoque())
+        LocalEstoque local = buscarLocal(dto)
                 .orElseThrow(() -> new LocalEstoqueNaoEncontradoException(
                         "Local de estoque não encontrado"
                 ));
@@ -87,6 +87,7 @@ public class VendaService {
             itens.add(new ItemVendaResponseDto(
                     produto.getId(),
                     produto.getNome(),
+                    produto.getCategoria(),
                     itemDto.getQuantidade(),
                     precoUnitario,
                     subtotalItem
@@ -131,6 +132,8 @@ public class VendaService {
                 );
             }
 
+            produtoRepository.sincronizarEstoque(item.getIdProduto());
+
             ItemVenda itemVenda = new ItemVenda();
             itemVenda.setFkVenda(idVenda);
             itemVenda.setFkProduto(item.getIdProduto());
@@ -167,6 +170,20 @@ public class VendaService {
         resposta.setItens(itens);
 
         return resposta;
+    }
+
+    public List<VendaResponseDto> listar() {
+        return vendaRepository.listar();
+    }
+
+    private java.util.Optional<LocalEstoque> buscarLocal(VendaRequestDto dto) {
+        if (dto.getFkLocalEstoque() != null) {
+            return localEstoqueRepository.buscarPorId(dto.getFkLocalEstoque());
+        }
+        if (dto.getTipoLocalEstoque() != null) {
+            return localEstoqueRepository.buscarPorTipo(dto.getTipoLocalEstoque());
+        }
+        return java.util.Optional.empty();
     }
 
     public TotalMensalResponseDto totalMensal(Integer mes, Integer ano) {
