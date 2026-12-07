@@ -3,22 +3,37 @@ package sptech.school.backend.service;
 
 import org.springframework.stereotype.Service;
 
+import sptech.school.backend.dto.estoque.EstoqueResponseDto;
+import sptech.school.backend.dto.produto.ProdutoEstoqueResponseDto;
 import sptech.school.backend.dto.produto.ProdutoRequestDto;
 import sptech.school.backend.dto.produto.ProdutoResponseDto;
+import sptech.school.backend.entity.LocalEstoque;
 import sptech.school.backend.entity.Produto;
 import sptech.school.backend.exception.ProdutoNaoEncontradoException;
 import sptech.school.backend.mapper.ProdutoMapper;
+import sptech.school.backend.repository.EstoqueRepository;
+import sptech.school.backend.repository.LocalEstoqueRepository;
 import sptech.school.backend.repository.ProdutoRepository;
 
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 public class ProdutoService {
 
     private final ProdutoRepository produtoRepository;
+    private final EstoqueRepository estoqueRepository;
+    private final LocalEstoqueRepository localEstoqueRepository;
 
-    public ProdutoService(ProdutoRepository produtoRepository) {
+    public ProdutoService(
+            ProdutoRepository produtoRepository,
+            EstoqueRepository estoqueRepository,
+            LocalEstoqueRepository localEstoqueRepository
+    ) {
         this.produtoRepository = produtoRepository;
+        this.estoqueRepository = estoqueRepository;
+        this.localEstoqueRepository = localEstoqueRepository;
     }
 
 
@@ -26,6 +41,31 @@ public class ProdutoService {
         return produtoRepository.listar()
                 .stream()
                 .map(ProdutoMapper::toResponse)
+                .toList();
+    }
+
+    public List<ProdutoEstoqueResponseDto> buscarPorNome(String nome) {
+
+        Map<Integer, String> locais = localEstoqueRepository.listar()
+                .stream()
+                .collect(Collectors.toMap(LocalEstoque::getId, LocalEstoque::getTipo));
+
+        return produtoRepository.buscarPorNome(nome)
+                .stream()
+                .map(produto -> {
+                    List<EstoqueResponseDto> estoques = estoqueRepository
+                            .listarPorProduto(produto.getId())
+                            .stream()
+                            .map(estoque -> new EstoqueResponseDto(
+                                    estoque.getFkLocal(),
+                                    locais.get(estoque.getFkLocal()),
+                                    estoque.getQuantidade(),
+                                    estoque.getQuantidadeMinima()
+                            ))
+                            .toList();
+
+                    return ProdutoMapper.toEstoqueResponse(produto, estoques);
+                })
                 .toList();
     }
 

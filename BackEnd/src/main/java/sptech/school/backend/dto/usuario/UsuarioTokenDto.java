@@ -1,4 +1,3 @@
-
 package sptech.school.backend.dto.usuario;
 
 public class UsuarioTokenDto {

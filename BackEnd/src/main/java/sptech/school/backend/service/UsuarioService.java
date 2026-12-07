@@ -172,4 +172,20 @@ public class UsuarioService {
         usuarioRepository.atualizarTipoUsuario(id, tipoUsuario);
     }
 
+    public UsuarioResponseDto alterarPermissoes(
+            Integer id,
+            String tipoUsuario,
+            Integer idUsuarioLogado
+    ) {
+        if (id.equals(idUsuarioLogado) && !tipoUsuario.equals("ADMIN")) {
+            throw new IllegalArgumentException(
+                    "Você não pode remover sua própria permissão de administrador"
+            );
+        }
+
+        alterarTipoUsuario(id, tipoUsuario);
+
+        return buscarPorId(id);
+    }
+
 }

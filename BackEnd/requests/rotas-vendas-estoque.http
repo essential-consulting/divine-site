@@ -1,0 +1,113 @@
+### Arquivo de testes para o IntelliJ (abra e clique no ▶ ao lado de cada requisição)
+### Rode na ordem. Depois do login, copie o token para a variável abaixo.
+
+@token = COLE_O_TOKEN_AQUI
+
+### 1) Login do admin (senha do data.sql)
+POST http://localhost:8080/usuarios/login
+Content-Type: application/json
+
+{
+  "email": "admin@essencial.com",
+  "senha": "essential@2CCOK"
+}
+
+### 2) Cadastrar um produto (rota que já existia)
+POST http://localhost:8080/produtos
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "nome": "Vela Aromática Lavanda",
+  "precoVenda": 35.90,
+  "categoria": "Velas"
+}
+
+### 3) POST /movimentacoes - ENTRADA (repor 20 unidades na LOJA, id 1)
+POST http://localhost:8080/movimentacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "tipo": "ENTRADA",
+  "fkProduto": 1,
+  "quantidade": 20,
+  "fkDestino": 1
+}
+
+### 4) POST /movimentacoes - TRANSFERENCIA (5 unidades da LOJA para a BARRACA)
+POST http://localhost:8080/movimentacoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "tipo": "TRANSFERENCIA",
+  "fkProduto": 1,
+  "quantidade": 5,
+  "fkOrigem": 1,
+  "fkDestino": 2
+}
+
+### 5) GET /produtos?nome= (deve mostrar LOJA 15 e BARRACA 5)
+GET http://localhost:8080/produtos?nome=vela
+Authorization: Bearer {{token}}
+
+### 6) POST /vendas (vende 2 na BARRACA, com R$ 1,80 de desconto)
+POST http://localhost:8080/vendas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fkLocalEstoque": 2,
+  "formaPagamento": "PIX",
+  "desconto": 1.80,
+  "itens": [
+    { "fkProduto": 1, "quantidade": 2 }
+  ]
+}
+
+### 7) POST /vendas sem estoque suficiente (deve dar 409 e não salvar nada)
+POST http://localhost:8080/vendas
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "fkLocalEstoque": 2,
+  "formaPagamento": "DINHEIRO",
+  "itens": [
+    { "fkProduto": 1, "quantidade": 999 }
+  ]
+}
+
+### 8) GET /vendas/total-mensal (mês atual)
+GET http://localhost:8080/vendas/total-mensal
+Authorization: Bearer {{token}}
+
+### 9) GET /vendas/total-mensal de um mês específico
+GET http://localhost:8080/vendas/total-mensal?mes=11&ano=2026
+Authorization: Bearer {{token}}
+
+### 10) GET /vendas/total-por-funcionario
+GET http://localhost:8080/vendas/total-por-funcionario
+Authorization: Bearer {{token}}
+
+### 11) Cadastrar um funcionário comum (rota que já existia)
+POST http://localhost:8080/usuarios
+Content-Type: application/json
+
+{
+  "nome": "Maria",
+  "sobrenome": "Silva",
+  "telefone": "11988887777",
+  "email": "maria@essencial.com",
+  "senha": "senha123"
+}
+
+### 12) PUT /usuarios/{id}/permissoes (admin promove a Maria, id 2, a ADMIN)
+PUT http://localhost:8080/usuarios/2/permissoes
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "tipoUsuario": "ADMIN"
+}

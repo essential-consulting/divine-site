@@ -5,6 +5,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import sptech.school.backend.dto.usuario.*;
@@ -93,8 +94,6 @@ public class UsuarioController {
         }
     }
 
-    // Método de alteração de tipo de Usuário (Posteriormente é onde ficará
-    // o permissionamento dos usuários.)
     @PatchMapping("/{id}/tipo")
     @PreAuthorize("hasAuthority('ADMIN')")
     public ResponseEntity<Void> alterarTipoUsuario(
@@ -104,6 +103,30 @@ public class UsuarioController {
         try {
             usuarioService.alterarTipoUsuario(id, dto.getTipoUsuario());
             return ResponseEntity.noContent().build();
+
+        } catch (UsuarioNaoEncontradoException exception) {
+            return ResponseEntity.notFound().build();
+
+        } catch (IllegalArgumentException exception) {
+            return ResponseEntity.badRequest().build();
+        }
+    }
+
+    @PutMapping("/{id}/permissoes")
+    @PreAuthorize("hasAuthority('ADMIN')")
+    public ResponseEntity<UsuarioResponseDto> alterarPermissoes(
+            @PathVariable Integer id,
+            @Valid @RequestBody TipoUsuarioRequestDto dto,
+            @AuthenticationPrincipal UsuarioDetalhesDto usuarioLogado
+    ) {
+        try {
+            UsuarioResponseDto usuario = usuarioService.alterarPermissoes(
+                    id,
+                    dto.getTipoUsuario(),
+                    usuarioLogado.getUsuario().getId()
+            );
+
+            return ResponseEntity.ok(usuario);
 
         } catch (UsuarioNaoEncontradoException exception) {
             return ResponseEntity.notFound().build();
