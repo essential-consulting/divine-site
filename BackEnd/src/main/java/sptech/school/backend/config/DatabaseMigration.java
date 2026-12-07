@@ -1,5 +1,6 @@
 package sptech.school.backend.config;
 
+import org.springframework.context.annotation.Profile;
 import jakarta.annotation.PostConstruct;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
@@ -13,6 +14,7 @@ import java.sql.SQLException;
  * Migração aditiva mínima para instalações criadas antes dos campos usados pelo
  * painel. O uso de metadados mantém a inicialização compatível com H2 e MySQL.
  */
+@Profile("!test")
 @Component
 public class DatabaseMigration {
 

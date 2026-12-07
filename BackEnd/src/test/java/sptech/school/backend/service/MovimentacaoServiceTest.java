@@ -46,7 +46,7 @@ class MovimentacaoServiceTest {
     private MovimentacaoService movimentacaoService;
 
     private Produto criarProduto() {
-        return new Produto(1, "Arroz", 25.90, "Alimento");
+        return new Produto(1, "Arroz", 25.90, "Alimento", 10, 2, "LOJA", null);
     }
 
     private Usuario criarUsuario() {

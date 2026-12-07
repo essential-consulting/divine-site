@@ -11,6 +11,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.PreparedStatementCreator;
 import org.springframework.jdbc.support.KeyHolder;
+
 import sptech.school.backend.entity.Produto;
 
 import java.sql.Connection;
@@ -40,6 +41,10 @@ class ProdutoRepositoryTest {
         produto.setNome("Caderno");
         produto.setPrecoVenda(25.50);
         produto.setCategoria("Papelaria");
+        produto.setQuantidadeEstoque(10);
+        produto.setEstoqueMinimo(2);
+        produto.setTipoAcesso("LOJA");
+        produto.setImagemUrl(null);
         return produto;
     }
 
@@ -47,7 +52,7 @@ class ProdutoRepositoryTest {
     void deveListarProdutos() {
         Produto produto = criarProduto();
 
-        Mockito.when(jdbcTemplate.query(
+        when(jdbcTemplate.query(
                 anyString(),
                 Mockito.<RowMapper<Produto>>any()
         )).thenReturn(List.of(produto));
@@ -62,7 +67,7 @@ class ProdutoRepositoryTest {
     void deveBuscarProdutoPorId() {
         Produto produto = criarProduto();
 
-        Mockito.when(jdbcTemplate.query(
+        when(jdbcTemplate.query(
                 anyString(),
                 Mockito.<RowMapper<Produto>>any(),
                 eq(1)
@@ -76,7 +81,7 @@ class ProdutoRepositoryTest {
 
     @Test
     void deveRetornarVazioQuandoProdutoNaoExistir() {
-        Mockito.when(jdbcTemplate.query(
+        when(jdbcTemplate.query(
                 anyString(),
                 Mockito.<RowMapper<Produto>>any(),
                 eq(99)
@@ -91,7 +96,7 @@ class ProdutoRepositoryTest {
     void deveBuscarProdutoPorNome() {
         Produto produto = criarProduto();
 
-        Mockito.when(jdbcTemplate.query(
+        when(jdbcTemplate.query(
                 anyString(),
                 Mockito.<RowMapper<Produto>>any(),
                 eq("%caderno%")
@@ -106,7 +111,7 @@ class ProdutoRepositoryTest {
 
     @Test
     void deveRetornarListaVaziaQuandoNomeNaoExistir() {
-        Mockito.when(jdbcTemplate.query(
+        when(jdbcTemplate.query(
                 anyString(),
                 Mockito.<RowMapper<Produto>>any(),
                 eq("%inexistente%")
@@ -125,7 +130,7 @@ class ProdutoRepositoryTest {
         Connection connection = mock(Connection.class);
         PreparedStatement preparedStatement = mock(PreparedStatement.class);
 
-        Mockito.when(connection.prepareStatement(
+        when(connection.prepareStatement(
                 anyString(),
                 eq(Statement.RETURN_GENERATED_KEYS)
         )).thenReturn(preparedStatement);
@@ -153,18 +158,26 @@ class ProdutoRepositoryTest {
         verify(preparedStatement).setString(1, "Caderno");
         verify(preparedStatement).setDouble(2, 25.50);
         verify(preparedStatement).setString(3, "Papelaria");
+        verify(preparedStatement).setInt(4, 10);
+        verify(preparedStatement).setInt(5, 2);
+        verify(preparedStatement).setString(6, "LOJA");
+        verify(preparedStatement).setString(7, null);
     }
 
     @Test
     void deveAtualizarProduto() {
         Produto produto = criarProduto();
 
-        Mockito.when(jdbcTemplate.update(
+        when(jdbcTemplate.update(
                 anyString(),
-                anyString(),
-                anyDouble(),
-                anyString(),
-                anyInt()
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any()
         )).thenReturn(1);
 
         boolean resultado = produtoRepository.atualizar(produto);
@@ -176,12 +189,16 @@ class ProdutoRepositoryTest {
     void naoDeveAtualizarProdutoInexistente() {
         Produto produto = criarProduto();
 
-        Mockito.when(jdbcTemplate.update(
+        when(jdbcTemplate.update(
                 anyString(),
-                anyString(),
-                anyDouble(),
-                anyString(),
-                anyInt()
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any(),
+                any()
         )).thenReturn(0);
 
         boolean resultado = produtoRepository.atualizar(produto);
@@ -190,11 +207,62 @@ class ProdutoRepositoryTest {
     }
 
     @Test
-    void deveExcluirProduto() {
-        Mockito.when(jdbcTemplate.update(
+    void deveVerificarQueProdutoPossuiVinculos() {
+        when(jdbcTemplate.queryForObject(
                 anyString(),
-                anyInt()
-        )).thenReturn(1);
+                eq(Boolean.class),
+                eq(1),
+                eq(1),
+                eq(1)
+        )).thenReturn(true);
+
+        boolean resultado = produtoRepository.possuiVinculos(1);
+
+        assertTrue(resultado);
+    }
+
+    @Test
+    void deveVerificarQueProdutoNaoPossuiVinculos() {
+        when(jdbcTemplate.queryForObject(
+                anyString(),
+                eq(Boolean.class),
+                eq(99),
+                eq(99),
+                eq(99)
+        )).thenReturn(false);
+
+        boolean resultado = produtoRepository.possuiVinculos(99);
+
+        assertFalse(resultado);
+    }
+
+    @Test
+    void deveRetornarFalsoQuandoConsultaDeVinculosRetornarNulo() {
+        when(jdbcTemplate.queryForObject(
+                anyString(),
+                eq(Boolean.class),
+                eq(99),
+                eq(99),
+                eq(99)
+        )).thenReturn(null);
+
+        boolean resultado = produtoRepository.possuiVinculos(99);
+
+        assertFalse(resultado);
+    }
+
+    @Test
+    void deveSincronizarEstoqueDoProduto() {
+        when(jdbcTemplate.update(anyString(), eq(1))).thenReturn(1);
+
+        assertDoesNotThrow(() -> produtoRepository.sincronizarEstoque(1));
+
+        verify(jdbcTemplate).update(anyString(), eq(1));
+    }
+
+    @Test
+    void deveExcluirProduto() {
+        when(jdbcTemplate.update(anyString(), anyInt())).thenReturn(1);
 
         boolean resultado = produtoRepository.excluir(1);
 
@@ -203,10 +271,7 @@ class ProdutoRepositoryTest {
 
     @Test
     void naoDeveExcluirProdutoInexistente() {
-        Mockito.when(jdbcTemplate.update(
-                anyString(),
-                anyInt()
-        )).thenReturn(0);
+        when(jdbcTemplate.update(anyString(), anyInt())).thenReturn(0);
 
         boolean resultado = produtoRepository.excluir(99);
 

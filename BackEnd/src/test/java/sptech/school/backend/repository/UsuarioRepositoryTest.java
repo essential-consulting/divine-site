@@ -1,3 +1,4 @@
+
 package sptech.school.backend.repository;
 
 import org.junit.jupiter.api.Test;
@@ -125,7 +126,9 @@ class UsuarioRepositoryTest {
                 any(),
                 any(),
                 any(),
-                nullable(Object.class),
+                any(),
+                any(),
+                any(),
                 any()
         )).thenReturn(1);
 
@@ -153,6 +156,8 @@ class UsuarioRepositoryTest {
                 any(),
                 any(),
                 any(),
+                any(),
+                any(),
                 any()
         )).thenReturn(1);
 
@@ -167,6 +172,8 @@ class UsuarioRepositoryTest {
 
         Mockito.when(jdbcTemplate.update(
                 anyString(),
+                any(),
+                any(),
                 any(),
                 any(),
                 any(),

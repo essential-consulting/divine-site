@@ -54,16 +54,7 @@ public class ProdutoRepository {
         );
     }
 
-    // Busca por parte do nome, sem diferenciar maiúsculas e minúsculas.
-    public List<Produto> buscarPorNome(String nome) {
-        String sql = "SELECT * FROM produto WHERE LOWER(nome) LIKE LOWER(?) ORDER BY nome";
-
-        return jdbcTemplate.query(
-                sql,
-                new BeanPropertyRowMapper<>(Produto.class),
-                "%" + nome.trim() + "%"
-        );
-    }
+    
 
     public Integer cadastrar(Produto produto) {
         String sql = """

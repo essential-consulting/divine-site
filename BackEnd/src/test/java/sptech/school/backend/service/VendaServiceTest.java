@@ -80,7 +80,16 @@ class VendaServiceTest {
     }
 
     private Produto criarProduto(Integer id, String nome, Double preco) {
-        return new Produto(id, nome, preco, "ROUPAS");
+        return new Produto(
+                id,
+                nome,
+                preco,
+                "ROUPAS",
+                10,
+                2,
+                "LOJA",
+                null
+        );
     }
 
     private ItemVendaRequestDto criarItem(Integer idProduto, Integer quantidade) {
